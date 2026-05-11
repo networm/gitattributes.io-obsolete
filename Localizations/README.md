@@ -6,4 +6,4 @@ _use the base version of the language (en) instead of a country specific version
 3. Add the language to `Sources/App/Extensions/Router+Extensions.swift` under `supportedLanguages`
 4. Create a pull request to get your translation approved and merged
 
-Thank you for help with localizing gitignore
+Thank you for help with localizing gitattributes
