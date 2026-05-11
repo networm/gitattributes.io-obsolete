@@ -27,23 +27,20 @@ struct IndexPageContext: Encodable {
     var videoDescriptionString: String?
     var videoTitleString: String?
     var footerString: String?
-    var links: InternalLinks?
 }
 
 internal class SiteHandlers {
     private let count: String
     private let templates: [String: IgnoreTemplateModel]
     private let env: Environment!
-    private var links: InternalLinks
 
     /// Initialze the Site Handlers extension
     ///
     /// - Parameter templateController: All of the gitignore template objects
-    init(templateController: TemplateController, env: Environment, internalLinkingController: InternalLinkingController) {
+    init(templateController: TemplateController, env: Environment) {
         self.count = String(templateController.count)
         self.templates = templateController.templates
         self.env = env
-        self.links = internalLinkingController.links
     }
 
     /// Create Index Page
@@ -71,8 +68,7 @@ internal class SiteHandlers {
                 commandLineTitleString: lingo.localize("commandLineTitle", locale: locale),
                 videoDescriptionString: lingo.localize("videoDescription", locale: locale),
                 videoTitleString: lingo.localize("videoTitle", locale: locale),
-                footerString: lingo.localize("footer", locale: locale, interpolations: ["templateCount": self.count]),
-                links: self.links
+                footerString: lingo.localize("footer", locale: locale, interpolations: ["templateCount": self.count])
             )
 
             return leaf.render("index", context)

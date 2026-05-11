@@ -52,9 +52,8 @@ public class Gitattributes {
         let orderFile = dataDirectory.absoluteURL.appendingPathComponent("order", isDirectory: false)
 
         let templateController = TemplateController(dataDirectory: dataDirectory, orderFile: orderFile)
-        let internalLinkingController = InternalLinkingController()
 
-        let siteHandlers = SiteHandlers(templateController: templateController, env: env, internalLinkingController: internalLinkingController)
+        let siteHandlers = SiteHandlers(templateController: templateController, env: env)
         siteHandlers.createIndexPage(router: router)
         siteHandlers.createDropdownTemplates(router: router)
         siteHandlers.addHealthEndpoint(router: router)
