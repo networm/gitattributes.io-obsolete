@@ -48,7 +48,7 @@ internal class APIHandlers {
             let (template, status) = self.createTemplate(ignoreString: ignoreString)
             return HTTPResponse(status: status,
                          version: HTTPVersion(major: 1, minor: 0),
-                         headers: HTTPHeaders([(HTTPHeaderName.contentDisposition.description, "attachment; filename=\"gitignore\"")]),
+                         headers: HTTPHeaders([(HTTPHeaderName.contentDisposition.description, "attachment; filename=\".gitattributes\"")]),
                          body: template)
         }
     }
@@ -100,9 +100,9 @@ internal class APIHandlers {
     internal func createHelp(router: Router) {
         router.get(UrlResolver.withBasePrefix("/api/")) { _ in
             """
-            gitignore.io help:
+            gitattributes.io help:
               list    - lists the operating systems, programming languages and IDE input types
-              :types: - creates .gitignore files for types of operating systems, programming languages or IDEs
+              :types: - creates .gitattributes files for types of operating systems, programming languages or IDEs
             """
         }
     }
@@ -138,7 +138,7 @@ internal class APIHandlers {
                     createStatus = .notFound
                     return """
 
-                    #!! ERROR: \(templateKey) is undefined. Use list command to see defined gitignore types !!#
+                    #!! ERROR: \(templateKey) is undefined. Use list command to see defined gitattributes types !!#
 
                     """
                 }

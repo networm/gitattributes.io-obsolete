@@ -1,7 +1,7 @@
 import Vapor
 
 public final class UrlResolver {
-    static let HOST_ORIGIN_FALLBACK = "https://www.toptal.com"
+    static let HOST_ORIGIN_FALLBACK = "https://gitattributes.io"
 
     // reads "HOST_ORIGIN" from environment variables, leading/trailing "/"s will be removed
     public static func getHostOrigin() -> String {
