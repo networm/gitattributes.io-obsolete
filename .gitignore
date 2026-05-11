@@ -1,5 +1,5 @@
 
-# Created by https://www.gitignore.io/api/macos,linux,windows,vapor
+# Created by https://gitattributes.io/api/macos,linux,windows,vapor
 
 ### Linux ###
 *~
@@ -77,7 +77,7 @@ $RECYCLE.BIN/
 .git/credentials
 
 cobertura.xml
-# End of https://www.gitignore.io/api/macos,linux,windows,vapor
+# End of https://gitattributes.io/api/macos,linux,windows,vapor
 
 
 node_modules/
