@@ -18,8 +18,8 @@
     <meta name="keywords" content="gitattributes,.gitattributes,git,attributes,linguist,eol,diff,binary,text,file,create,make,generate,build,automatic,programmatic,command line,cli">
 
     <link rel="preload" as="image"
-      href="img/gitignore-logo-horizontal@2x.png"
-      imagesrcset="img/gitignore-logo-horizontal.png 370w, img/gitignore-logo-horizontal@2x.png 740w"
+      href="img/gitattributes-logo-horizontal@2x.png"
+      imagesrcset="img/gitattributes-logo-horizontal.png 370w, img/gitattributes-logo-horizontal@2x.png 740w"
       imagesizes="(min-width: 960px) 740px, 100vw"
     >
     <link rel="preload" as="image" href="img/lightning.svg">
@@ -68,13 +68,13 @@
             <div class="container">
                 <div class="masthead">
                     <div class="masthead-top">
-                        <img srcset="img/gitignore-logo-horizontal.png 370w,
-                                     img/gitignore-logo-horizontal@2x.png 740w"
+                        <img srcset="img/gitattributes-logo-horizontal.png 370w,
+                                     img/gitattributes-logo-horizontal@2x.png 740w"
                                 width="370"
                                 height="50"
                                 sizes="(min-width: 960px) 740px, 100vw"
-                                src="img/gitignore-logo-horizontal.png"
-                                alt="gitignore.io" />
+                                src="img/gitattributes-logo-horizontal.png"
+                                alt="gitattributes.io" />
                         <h2>#(subtitleString)</h2>
                     </div>
 
