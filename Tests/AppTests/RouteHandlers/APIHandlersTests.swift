@@ -85,7 +85,7 @@ class APIHandlersTests: XCTestCase {
     }
 
     func testServer_api_force_sort_sortable() throws {
-        if let byteCount = try responseForRequest("/api/gradle,java").http.body.count {
+        if let byteCount = try responseForRequest("/api/python,java").http.body.count {
             XCTAssertGreaterThan(byteCount, 0)
         } else {
             XCTFail()
@@ -93,7 +93,7 @@ class APIHandlersTests: XCTestCase {
     }
 
     func testServer_api_no_sort_sortalbe() throws {
-        if let byteCount = try responseForRequest("/api/java,gradle").http.body.count {
+        if let byteCount = try responseForRequest("/api/java,python").http.body.count {
             XCTAssertGreaterThan(byteCount, 0)
         } else {
             XCTFail()
@@ -101,9 +101,9 @@ class APIHandlersTests: XCTestCase {
     }
 
     func testServer_api_no_sort_not_sortable() throws {
-        let body = try responseForRequest("/api/macos,swift").http.body
+        let body = try responseForRequest("/api/python,swift").http.body
         XCTAssertFalse(body.description.contains("!! ERROR:"))
-        XCTAssertTrue(body.description.contains("### macOS ###"))
+        XCTAssertTrue(body.description.contains("### Python ###"))
         XCTAssertTrue(body.description.contains("### Swift ###"))
         if let byteCount = body.count {
             XCTAssertGreaterThan(byteCount, 0)
@@ -113,11 +113,11 @@ class APIHandlersTests: XCTestCase {
     }
 
     func testServer_api_url_multiple_url_encoded() throws {
-        let body = try responseForRequest("/api/sbt%2Cscala%2Cintellij").http.body
+        let body = try responseForRequest("/api/web%2Cpython%2Cswift").http.body
         XCTAssertFalse(body.description.contains("!! ERROR:"))
-        XCTAssertTrue(body.description.contains("### SBT ###"))
-        XCTAssertTrue(body.description.contains("### Scala ###"))
-        XCTAssertTrue(body.description.contains("### Intellij ###"))
+        XCTAssertTrue(body.description.contains("### Web ###"))
+        XCTAssertTrue(body.description.contains("### Python ###"))
+        XCTAssertTrue(body.description.contains("### Swift ###"))
         if let byteCount = body.count {
             XCTAssertGreaterThan(byteCount, 0)
         } else {
@@ -144,7 +144,7 @@ class APIHandlersTests: XCTestCase {
     // MARK: - Private
 
     private func responseForRequest(_ url: String) throws -> Response {
-        let application = try Gitignore().app(.detect())
+        let application = try Gitattributes().app(.detect())
         let request = HTTPRequest(method: .GET, url: URL(string: url)!)
         let wrappedRequest = Request(http: request, using: application)
 

@@ -1,14 +1,20 @@
 const fs = require('fs');
+const path = require('path');
 
 let templates = [];
 
-try {
-  fs.readdirSync('./gitignore/templates').forEach(file => {
-    if (file.includes('.gitignore')) {
-      const filenameWithouthExtension = file.split('.')[0];
-      templates.push(filenameWithouthExtension);
+const collectFromDir = (dir) => {
+  fs.readdirSync(dir).forEach((file) => {
+    if (file.endsWith('.gitattributes')) {
+      templates.push(file.replace(/\.gitattributes$/, ''));
     }
   });
+};
+
+try {
+  collectFromDir('./gitattributes');
+  collectFromDir('./gitattributes/Global');
+  collectFromDir('./gitattributes/community');
 } catch (e) {
   console.log(e);
 }

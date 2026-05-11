@@ -75,7 +75,7 @@ class SiteHandlersTests: XCTestCase {
     // MARK: - Private
 
     private func responseForRequest(_ url: String) throws -> Response {
-        let application = try Gitignore().app(.detect())
+        let application = try Gitattributes().app(.detect())
         let request = HTTPRequest(method: .GET, url: URL(string: url)!)
         let wrappedRequest = Request(http: request, using: application)
 

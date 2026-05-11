@@ -4,7 +4,7 @@ describe('Home page', () => {
   const templateSearchResultSelector = 'li.select2-results__option'
   const selectedTemplatesSelector = 'li.select2-selection__choice';
   const searchInputSelector = 'input[type="search"]';
-  const submitButtonSelector = '.btn-gitignore';
+  const submitButtonSelector = '.btn-gitattributes';
   const loadPage = (templates) => {    
     const templatesQuery = templates !== undefined ? `/?templates=${templates.join(',')}` : ''
     return page.goto(`${BASE_URL}${templatesQuery}`, {waitUntil: 'networkidle2'});    

@@ -21,18 +21,18 @@ class String_ExtensionsTests: XCTestCase {
     ]
     
     func testStringName_valid() {
-        let path = URL(fileURLWithPath: "/User/ElonMusk/Developer/GitIgnoreIO/data/custom/tesla.gitignore")
+        let path = URL(fileURLWithPath: "/User/ElonMusk/Developer/GitattributesIO/data/custom/tesla.gitattributes")
         XCTAssertEqual(path.name, "tesla")
     }
-    
+
     func testStringName_empty() {
         let path = URL(fileURLWithPath: "")
         XCTAssertFalse(path.name.isEmpty)
     }
-    
+
     func testStringFileName_valid() {
-        let path = URL(fileURLWithPath: "/User/ElonMusk/Developer/GitIgnoreIO/data/custom/tesla.gitignore")
-        XCTAssertEqual(path.fileName, "tesla.gitignore")
+        let path = URL(fileURLWithPath: "/User/ElonMusk/Developer/GitattributesIO/data/custom/tesla.gitattributes")
+        XCTAssertEqual(path.fileName, "tesla.gitattributes")
     }
     
     func testStringFileName_empty() {
