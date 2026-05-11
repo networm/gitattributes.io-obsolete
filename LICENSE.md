@@ -1,6 +1,7 @@
 MIT License
 
-Copyright (c) 2013-2019
+Copyright (c) 2013-2019 Toptal LLC and contributors
+Copyright (c) 2026 gitattributes.io contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
