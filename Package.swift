@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "GitignoreIO",
+    name: "GitattributesIO",
     dependencies: [
         .package(
             url: "https://github.com/vapor/vapor.git",

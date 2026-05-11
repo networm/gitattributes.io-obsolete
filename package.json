@@ -1,6 +1,7 @@
 {
-  "name": "gitignore.io",
-  "version": "1.0.0",
+  "name": "gitattributes.io",
+  "version": "0.1.0",
+  "description": "Create useful .gitattributes files for your project",
   "license": "MIT",
   "private": true,
   "devDependencies": {
