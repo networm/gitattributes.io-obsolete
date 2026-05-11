@@ -1,15 +1,15 @@
 {
-    "title": "إنشاء ملفات .gitignore مفيدة لمشروعك - gitignore.io",
-    "description": "Create useful .gitignore files for your project by selecting from %{templateCount} Operating System, IDE, and Programming Language .gitignore templates",
-    "subtitle": "إنشاء ملفات .gitignore مفيدة لمشروعك",
+    "title": "إنشاء ملفات .gitattributes مفيدة لمشروعك - gitattributes.io",
+    "description": "Create useful .gitattributes files for your project by selecting from %{templateCount} Operating System, IDE, and Programming Language .gitattributes templates",
+    "subtitle": "إنشاء ملفات .gitattributes مفيدة لمشروعك",
     "searchPlaceholder": "ابحث عن أنظمة تشغيل، IDEs، أو لغات برمجة",
     "searchGo": "إنشاء",
     "searchDownload": "تحميل ملف",
-    "footer": "قوالب نظام تشغيل، IDE، ولغة برمجة لملف .gitignore %{templateCount}",
+    "footer": "قوالب نظام تشغيل، IDE، ولغة برمجة لملف .gitattributes %{templateCount}",
     "commandLineTitle": "توثيق سطر اﻷوامر",
-    "commandLineDescription": "تعلم كيفية تشغيل .gitignore.io من سطر اﻷوامر",
+    "commandLineDescription": "تعلم كيفية تشغيل .gitattributes.io من سطر اﻷوامر",
     "videoTitle": "مشاهدة مقطع فيديو تعليمي",
-    "videoDescription": "مشاهدة فيديو تعليمي حول كيفية عمل .gitignore.io",
+    "videoDescription": "مشاهدة فيديو تعليمي حول كيفية عمل .gitattributes.io",
     "sourceCodeTitle": "شفرة مصدرية",
-    "sourceCodeDescription": "الشفرة المصدرية لـ.gitignore.io مستضافة على GitHub"
+    "sourceCodeDescription": "الشفرة المصدرية لـ.gitattributes.io مستضافة على GitHub"
 }

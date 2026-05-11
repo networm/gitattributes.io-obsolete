@@ -1,15 +1,15 @@
 {
-    "title": "gitignore.io - Erstelle nützliche .gitignore Dateien Für Dein Projekt",
-    "description": "Erstelle nützliche .gitignore Dateien für dein Projekt in dem du eines von {templateCount} Betriebssystem, Entwicklungsumgebung und Programmiersprache .gitignore Templates wählst",
-    "subtitle": "Erstelle nützliche .gitignore Dateien für dein Projekt",
+    "title": "gitattributes.io - Erstelle nützliche .gitattributes Dateien Für Dein Projekt",
+    "description": "Erstelle nützliche .gitattributes Dateien für dein Projekt in dem du eines von {templateCount} Betriebssystem, Entwicklungsumgebung und Programmiersprache .gitattributes Templates wählst",
+    "subtitle": "Erstelle nützliche .gitattributes Dateien für dein Projekt",
     "searchPlaceholder": "Suche nach Betriebssystemen, Entwicklungsumgebungen oder Programmiersprachen",
     "searchGo": "Create",
     "searchDownload": "Datei herunterladen",
-    "footer": "%{templateCount} Betriebssystem, Entwicklungsumgebung und Programmiersprache .gitignore Templates",
+    "footer": "%{templateCount} Betriebssystem, Entwicklungsumgebung und Programmiersprache .gitattributes Templates",
     "commandLineTitle": "Kommandozeilen Dokumentation",
-    "commandLineDescription": "Lerne wie man .gitignore.io von der Kommandozeile ausführt",
+    "commandLineDescription": "Lerne wie man .gitattributes.io von der Kommandozeile ausführt",
     "videoTitle": "Schau das Video Tutorial",
-    "videoDescription": "Schau ein Video um zu lernen wie .gitignore.io funktioniert",
+    "videoDescription": "Schau ein Video um zu lernen wie .gitattributes.io funktioniert",
     "sourceCodeTitle": "Quellcode",
-    "sourceCodeDescription": "Der Quellcode für .gitignore.io ist bei Github gehosted"
+    "sourceCodeDescription": "Der Quellcode für .gitattributes.io ist bei Github gehosted"
 }

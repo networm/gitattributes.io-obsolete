@@ -1,15 +1,15 @@
 {
-    "title": "gitignore.io - Buat File .gitignore yang Berguna untuk Proyek Anda",
-    "description": "Buat file .gitignore yang berguna untuk proyek anda dengan memilih template .gitginore dari %{templateCount} Sistem Operasi, IDE, dan Bahasa Pemrograman",
-    "subtitle": "Buat file .gitignore yang berguna untuk proyek anda",
+    "title": "gitattributes.io - Buat File .gitattributes yang Berguna untuk Proyek Anda",
+    "description": "Buat file .gitattributes yang berguna untuk proyek anda dengan memilih template .gitginore dari %{templateCount} Sistem Operasi, IDE, dan Bahasa Pemrograman",
+    "subtitle": "Buat file .gitattributes yang berguna untuk proyek anda",
     "searchPlaceholder": "Cari Sistem Operasi, IDE, atau Bahasa Pemrograman",
     "searchGo": "Buat",
     "searchDownload": "Mengunduh File",
-    "footer": "template .gitignore %{templateCount} Sistem Operasi, IDE, dan Bahasa Pemrograman",
+    "footer": "template .gitattributes %{templateCount} Sistem Operasi, IDE, dan Bahasa Pemrograman",
     "commandLineTitle": "Dokumentasi Command Line",
-    "commandLineDescription": "Pelajari cara menjalankan .gitignore.io dari Command Line",
+    "commandLineDescription": "Pelajari cara menjalankan .gitattributes.io dari Command Line",
     "videoTitle": "Menonton Video Tutorial",
-    "videoDescription": "Menonton video untuk mempelajari bagaimana .gitignore.io bekerja",
+    "videoDescription": "Menonton video untuk mempelajari bagaimana .gitattributes.io bekerja",
     "sourceCodeTitle": "Kode Sumber",
-    "sourceCodeDescription": "GitHub menghosting kode sumber untuk .gitignore.io"
+    "sourceCodeDescription": "GitHub menghosting kode sumber untuk .gitattributes.io"
 }

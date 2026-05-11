@@ -1,15 +1,15 @@
 {
-    "title": "gitignore.io - プロジェクトに役立つ.gitignoreファイルを作成しよう",
-    "description": "%{templateCount} オペレーティングシステム、IDE、およびプログラミング言語の.gitignoreテンプレートから選択して、プロジェクトに役立つ.gitignoreファイルを作成しよう。",
-    "subtitle": "プロジェクトに役立つ.gitignoreファイルを作成しよう",
+    "title": "gitattributes.io - プロジェクトに役立つ.gitattributesファイルを作成しよう",
+    "description": "%{templateCount} オペレーティングシステム、IDE、およびプログラミング言語の.gitattributesテンプレートから選択して、プロジェクトに役立つ.gitattributesファイルを作成しよう。",
+    "subtitle": "プロジェクトに役立つ.gitattributesファイルを作成しよう",
     "searchPlaceholder": "オペレーティングシステム、IDE、プログラミング言語を検索する",
     "searchGo": "作成する",
     "searchDownload": "ファイルをダウンロードする",
-    "footer": "%{templateCount} オペレーティングシステム、IDE、プログラミング言語の.gitignoreテンプレート",
+    "footer": "%{templateCount} オペレーティングシステム、IDE、プログラミング言語の.gitattributesテンプレート",
     "commandLineTitle": "コマンドライン ドキュメンテーション",
-    "commandLineDescription": "コマンドラインから.gitignore.ioを実行する方法を学ぶ",
+    "commandLineDescription": "コマンドラインから.gitattributes.ioを実行する方法を学ぶ",
     "videoTitle": "チュートリアルビデオを見る",
-    "videoDescription": ".gitignore.ioの使い方を学ぶためにビデオを見る",
+    "videoDescription": ".gitattributes.ioの使い方を学ぶためにビデオを見る",
     "sourceCodeTitle": "ソースコード",
-    "sourceCodeDescription": "GitHubでホスティングされた.gitignore.ioのソースコード"
+    "sourceCodeDescription": "GitHubでホスティングされた.gitattributes.ioのソースコード"
 }

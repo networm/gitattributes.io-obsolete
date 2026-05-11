@@ -1,15 +1,15 @@
 {
-    "title": "gitignore.io - Créez des fichiers .gitignore utiles à votre Projet",
-    "description": "Créez des fichiers .gitignore utiles à votre projet en choisissant l'un des %{templateCount} templates .gitignore.io de Système d'exploitation, IDE et Langage de Programmation",
-    "subtitle": "Créez des fichiers .gitignore utiles à votre projet",
+    "title": "gitattributes.io - Créez des fichiers .gitattributes utiles à votre Projet",
+    "description": "Créez des fichiers .gitattributes utiles à votre projet en choisissant l'un des %{templateCount} templates .gitattributes.io de Système d'exploitation, IDE et Langage de Programmation",
+    "subtitle": "Créez des fichiers .gitattributes utiles à votre projet",
     "searchPlaceholder": "Recherchez des Systèmes d'Exploitation, IDEs ou Langages de Programmation",
     "searchGo": "Créer",
     "searchDownload": "Téléchargement du fichier",
-    "footer": "%{templateCount} templates .gitignore.io de Système d'exploitation, IDE et Langage de Programmation",
+    "footer": "%{templateCount} templates .gitattributes.io de Système d'exploitation, IDE et Langage de Programmation",
     "commandLineTitle": "Documentation",
-    "commandLineDescription": "Apprenez comment utiliser .gitignore.io en ligne de commande",
+    "commandLineDescription": "Apprenez comment utiliser .gitattributes.io en ligne de commande",
     "videoTitle": "Regardez une Vidéo Didacticielle",
-    "videoDescription": "Regardez une vidéo pour apprendre comment fonctionne .gitignore.io",
+    "videoDescription": "Regardez une vidéo pour apprendre comment fonctionne .gitattributes.io",
     "sourceCodeTitle": "Code Source",
-    "sourceCodeDescription": "Le code source de .gitignore.io est hébergé par GitHub"
+    "sourceCodeDescription": "Le code source de .gitattributes.io est hébergé par GitHub"
 }
