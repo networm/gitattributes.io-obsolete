@@ -48,8 +48,7 @@ public class Gitignore {
     /// Register your application's routes here.
     private func routes(_ router: Router, env: Environment) throws {
         let dataDirectory = URL(fileURLWithPath: DirectoryConfig.detect().workDir, isDirectory: true)
-            .absoluteURL.appendingPathComponent("gitignore", isDirectory: true)
-            .absoluteURL.appendingPathComponent("templates", isDirectory: true)
+            .absoluteURL.appendingPathComponent("gitattributes", isDirectory: true)
         let orderFile = dataDirectory.absoluteURL.appendingPathComponent("order", isDirectory: false)
 
         let templateController = TemplateController(dataDirectory: dataDirectory, orderFile: orderFile)

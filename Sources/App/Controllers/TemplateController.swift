@@ -35,6 +35,9 @@ internal struct TemplateController: ReadOnlyTemplateManagerProtocol {
     /// - Parameter orderFile: The dependency order file
     /// - Returns: List of templates in order precedence
     private func parseFile(orderFile: URL) throws -> [String: Int] {
+        guard FileManager.default.fileExists(atPath: orderFile.path) else {
+            return [:]
+        }
         return try String(contentsOf: orderFile, encoding: String.Encoding.utf8)
             .replacingOccurrences(of: "\r\n", with: "\n", options: .regularExpression)
             .components(separatedBy: "\n")

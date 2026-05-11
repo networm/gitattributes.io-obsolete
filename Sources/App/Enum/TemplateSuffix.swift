@@ -12,7 +12,7 @@ internal enum TemplateSuffix {
 
     internal var `extension`: String {
         switch self {
-        case .template: return "gitignore"
+        case .template: return "gitattributes"
         case .patch: return "patch"
         case .stack: return "stack"
         }
