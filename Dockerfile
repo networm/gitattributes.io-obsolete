@@ -11,16 +11,16 @@
 ##  docker login [REGSITRY_ADDRESS]                                                                                         ##
 ##                                                                                                                          ##
 ##  // Build the docker image (both x86 and amd64 are supported)                                                            ##
-##  docker buildx build --platform=linux/amd64,linux/arm64 --push -t [REGSITRY_ADDRESS]/REGSITRY_USERNAME/gitignore.io .    ##
+##  docker buildx build --platform=linux/amd64,linux/arm64 --push -t [REGISTRY_ADDRESS]/[REGISTRY_USERNAME]/gitattributes.io . ##
 ##                                                                                                                          ##
 ##############################################################################################################################
 
 # Build swift backend
 FROM swift:5.6-focal AS swift-builder
 
-COPY . /gitignore.io
+COPY . /gitattributes.io
 
-WORKDIR /gitignore.io
+WORKDIR /gitattributes.io
 
 RUN set -ex \
     && apt update \
@@ -33,9 +33,9 @@ RUN set -ex \
 # Build node frontend
 FROM node:lts AS node-builder
 
-COPY . /gitignore.io
+COPY . /gitattributes.io
 
-WORKDIR /gitignore.io
+WORKDIR /gitattributes.io
 
 RUN set -ex \
     && yarn install \
@@ -67,8 +67,8 @@ RUN set -ex \
 
 # Copy all newly compiled files to the final image
 COPY --from=swift-builder /tmp/Run /app/Run
-COPY --from=node-builder /gitignore.io/Public /app/Public
-COPY --from=node-builder /gitignore.io/Resources /app/Resources
+COPY --from=node-builder /gitattributes.io/Public /app/Public
+COPY --from=node-builder /gitattributes.io/Resources /app/Resources
 
 EXPOSE 8080/tcp
 
