@@ -23,14 +23,14 @@ $(function () {
     GAInstance.trackCoreWebVitals();
 
     // bootstrap select2
-    $("#input-gitignore").select2({
+    $("#input-gitattributes").select2({
       data: data,
-      theme: "toptal", // customized theme
+      theme: "gitattributes", // customized theme
       multiple: true,
       allowClear: false,
       minimumInputLength: 1,
       selectOnClose: true,
-      placeholder: $("#input-gitignore-placeholder").text(),
+      placeholder: $("#input-gitattributes-placeholder").text(),
       sorter: function (results) {
         const query = $(".select2-search__field").val().toLowerCase();
         return results.sort(function (a, b) {
@@ -58,27 +58,27 @@ $(function () {
       ) {
         return validIDs.indexOf(term) >= 0;
       });
-      $("#input-gitignore")
+      $("#input-gitattributes")
         .val(validPreFilledSearchTerms)
         .trigger("change.select2");
     } else {
       // in order to fix the problem where placeholder gets cut off
-      $("#input-gitignore").val("").trigger("change.select2");
+      $("#input-gitattributes").val("").trigger("change.select2");
     }
 
     // Highlight input on site load
     setTimeout(function () {
       $(".select2-search__field").focus();
       // prevent dropdown opening on page load focus
-      $("#input-gitignore").on("select2:opening", function (e) {
+      $("#input-gitattributes").on("select2:opening", function (e) {
         e.preventDefault();
-        $("#input-gitignore").off("select2:opening");
+        $("#input-gitattributes").off("select2:opening");
       });
     });
   });
 
   // All users to press ctrl+enter to create template
-  $("#input-gitignore").on("select2:selecting", function (e) {
+  $("#input-gitattributes").on("select2:selecting", function (e) {
     setTimeout(function () {
       $(".select2-search__field").keydown(function (e) {
         if (e.keyCode == 13 && (e.metaKey || e.ctrlKey)) {
@@ -90,7 +90,7 @@ $(function () {
 
   // prevent auto sorting of tags selection, keep the order in which they are added
   // @ref https://github.com/select2/select2/issues/3106
-  $("#input-gitignore").on("select2:select", function (e) {
+  $("#input-gitattributes").on("select2:select", function (e) {
     var id = e.params.data.id;
     var option = $(e.target).children('[value="' + id + '"]');
     option.detach();
@@ -98,7 +98,7 @@ $(function () {
   });
 
   // bind click handler to "Create" button
-  $("#btn-gitignore").click(function () {
+  $("#btn-gitattributes").click(function () {
     generateGitIgnore();
   });
 
@@ -116,7 +116,7 @@ $(function () {
 
   // Generate gitignore template
   function generateGitIgnore() {
-    const searchString = $("#input-gitignore")
+    const searchString = $("#input-gitattributes")
       .map(function () {
         return $(this).val();
       })
@@ -126,13 +126,13 @@ $(function () {
     if (searchLength > 0) {
       const files = searchString.replace(/^,/, "");
       window.location = window.BASE_PREFIX + "/api/" + files;
-      $("#input-gitignore").val("");
+      $("#input-gitattributes").val("");
     }
   }
 
   // Generate gitignore file template
   function generateGitIgnoreFile() {
-    const searchString = $("#input-gitignore")
+    const searchString = $("#input-gitattributes")
       .map(function () {
         return $(this).val();
       })

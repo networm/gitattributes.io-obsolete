@@ -1,6 +1,6 @@
 import "./css/bootstrap-extract.css";
 import "./css/select2.min.css";
-import "./less/select2-toptal-theme.less";
+import "./less/select2-gitattributes-theme.less";
 import "./less/app.less";
 
 import "./js/select2-4.0.13/select2.min.js"
