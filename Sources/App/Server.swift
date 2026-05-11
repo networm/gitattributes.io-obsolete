@@ -1,6 +1,6 @@
 //
 //  Server.swift
-//  GitignoreIO
+//  GitattributesIO
 //
 //  Created by Joe Blau on 12/22/16.
 //
@@ -10,7 +10,7 @@ import Vapor
 import Leaf
 import LingoVapor
 
-public class Gitignore {
+public class Gitattributes {
     fileprivate let config: Config
     fileprivate var services: Services
     fileprivate let lingoProvider: LingoProvider

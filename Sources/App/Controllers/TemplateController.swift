@@ -1,6 +1,6 @@
 //
 //  TemplateController.swift
-//  GitignoreIO
+//  GitattributesIO
 //
 //  Created by Joe Blau on 12/17/16.
 //

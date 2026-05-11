@@ -1,6 +1,6 @@
 //
 //  ReadOnlyTemplateManagerProtocol.swift
-//  GitignoreIO
+//  GitattributesIO
 //
 //  Created by Joseph Blau on 1/29/17.
 //

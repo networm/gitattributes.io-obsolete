@@ -1,4 +1,4 @@
 import App
 
-let gitignore = Gitignore()
-try gitignore.app(.detect()).run()
+let gitattributes = Gitattributes()
+try gitattributes.app(.detect()).run()

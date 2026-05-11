@@ -1,6 +1,6 @@
 //
 //  URL+ExtensionsTests.swift
-//  GitignoreIO
+//  GitattributesIO
 //
 //  Created by Joseph Blau on 2/12/17.
 //

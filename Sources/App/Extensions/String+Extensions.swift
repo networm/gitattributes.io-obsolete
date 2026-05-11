@@ -1,6 +1,6 @@
 //
 //  String+Extensions.swift
-//  GitignoreIO
+//  GitattributesIO
 //
 //  Created by Joe Blau on 12/18/16.
 //
