@@ -15,7 +15,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="description" content="#(descriptionString)">
-    <meta name="keywords" content="gitignore,.gitignore,git,ignore,file,create,make,generate,build,automatic,programmatic,command line,cli">
+    <meta name="keywords" content="gitattributes,.gitattributes,git,attributes,linguist,eol,diff,binary,text,file,create,make,generate,build,automatic,programmatic,command line,cli">
 
     <link rel="preload" as="image"
       href="img/gitignore-logo-horizontal@2x.png"
@@ -33,13 +33,12 @@
     <link rel="preload" as="font" type="font/otf"   crossorigin="anonymous" href="fonts/ProximaNova-Semibold.otf">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="gitignore.io">
-    <meta property="og:description" content="Create useful .gitignore files for your project">
+    <meta property="og:title" content="gitattributes.io">
+    <meta property="og:description" content="Create useful .gitattributes files for your project">
     <meta property="og:image" content="#(canonicalUrlString)/img/preview@2x.png">
     <meta property="og:url" content="#(canonicalUrlString)">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@toptal">
 
     <link rel="canonical" href="#(canonicalUrlString)" />
 
@@ -54,13 +53,10 @@
     <header>
         <div class="container">
             <div class="header-left-column">
-                <a href="https://www.toptal.com/developers" aria-label="Toptal" title="Toptal">
-                    <img src="img/toptal-logo-wordmark.svg" height="30" width="100" alt="Toptal" />
-                </a>
-                <h1>gitignore.io</h1>
+                <h1>gitattributes.io</h1>
             </div>
             <div class="header-right-column">
-                <a href="https://github.com/toptal/gitignore.io" aria-label="#(sourceCodeDescriptionString)" title="#(sourceCodeDescriptionString)">
+                <a href="https://github.com/gitattributes/gitattributes.io" aria-label="#(sourceCodeDescriptionString)" title="#(sourceCodeDescriptionString)">
                     <img src="img/github-logo.svg" alt="GitHub" width="24" height="24" />
                 </a>
             </div>
@@ -92,8 +88,8 @@
 
                     <div class="masthead-bottom">
                         <ul class="masthead-nav">
-                            <li><a href="https://github.com/toptal/gitignore.io" aria-label="#(sourceCodeDescriptionString)" title="#(sourceCodeDescriptionString)">#(sourceCodeTitleString)</a></li>
-                            <li><a href="https://docs.gitignore.io/install/command-line" aria-label="#(commandLineDescriptionString)" title="#(commandLineDescriptionString)">#(commandLineTitleString)</a></li>
+                            <li><a href="https://github.com/gitattributes/gitattributes.io" aria-label="#(sourceCodeDescriptionString)" title="#(sourceCodeDescriptionString)">#(sourceCodeTitleString)</a></li>
+                            <li><a href="https://github.com/gitattributes/gitattributes.io#command-line" aria-label="#(commandLineDescriptionString)" title="#(commandLineDescriptionString)">#(commandLineTitleString)</a></li>
                         </ul>
                     </div>
                 </div>
@@ -110,7 +106,7 @@
         gtag('js', new Date());
 
         gtag('config', "#(googleAnalyticsUIDString)", {
-            'content_group1': 'Git Ignore',
+            'content_group1': 'Git Attributes',
             'custom_map': { 'dimension10': 'client_id' }
         });
 
