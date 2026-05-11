@@ -19,7 +19,7 @@ internal class APIHandlers {
 
     /// Initialze the API Handlers extension
     ///
-    /// - Parameter templateController: All of the gitignore template objects
+    /// - Parameter templateController: All of the gitattributes template objects
     init(templateController: TemplateController) {
         templates = templateController.templates
         order = templateController.order

@@ -36,7 +36,7 @@ internal class SiteHandlers {
 
     /// Initialze the Site Handlers extension
     ///
-    /// - Parameter templateController: All of the gitignore template objects
+    /// - Parameter templateController: All of the gitattributes template objects
     init(templateController: TemplateController, env: Environment) {
         self.count = String(templateController.count)
         self.templates = templateController.templates

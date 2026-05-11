@@ -82,7 +82,7 @@ $(function () {
     setTimeout(function () {
       $(".select2-search__field").keydown(function (e) {
         if (e.keyCode == 13 && (e.metaKey || e.ctrlKey)) {
-          generateGitIgnore();
+          generateGitattributes();
         }
       });
     });
@@ -99,7 +99,7 @@ $(function () {
 
   // bind click handler to "Create" button
   $("#btn-gitattributes").click(function () {
-    generateGitIgnore();
+    generateGitattributes();
   });
 
   // Delete selections by tag instead of individual letter
@@ -114,8 +114,8 @@ $(function () {
     };
   });
 
-  // Generate gitignore template
-  function generateGitIgnore() {
+  // Generate gitattributes template
+  function generateGitattributes() {
     const searchString = $("#input-gitattributes")
       .map(function () {
         return $(this).val();
@@ -130,8 +130,8 @@ $(function () {
     }
   }
 
-  // Generate gitignore file template
-  function generateGitIgnoreFile() {
+  // Generate gitattributes file template
+  function generateGitattributesFile() {
     const searchString = $("#input-gitattributes")
       .map(function () {
         return $(this).val();
