@@ -16,7 +16,7 @@ jobs:
     - name: Sync Templates
       run: |
         git submodule update --init
-        cd gitignore
+        cd gitattributes
         git pull origin master
 
     - name: Create Pull Request
