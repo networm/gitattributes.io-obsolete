@@ -44,9 +44,9 @@ license text.
 
 ## Documentation
 
-Until a dedicated docs site exists, please refer to the relevant sections of
-this README, in particular [Command Line](#command-line) and
-[Environment Variables](#environment-variables).
+Command line setup (Git, Bash, Zsh, Fish, PowerShell, Command Prompt), usage
+and the HTTP API are documented at <https://gitattributes.io/docs>. For
+running your own instance, see [Environment Variables](#environment-variables).
 
 ## Command Line
 
@@ -55,7 +55,8 @@ curl -L -s https://gitattributes.io/api/swift,python
 ```
 
 Replace the comma-separated list with any of the template keys returned by
-`https://gitattributes.io/api/list`.
+`https://gitattributes.io/api/list`. To get a `ga` command for your shell, see
+<https://gitattributes.io/docs>.
 
 ## Docker Container
 

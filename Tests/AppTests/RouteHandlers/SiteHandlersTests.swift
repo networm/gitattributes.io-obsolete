@@ -32,8 +32,10 @@ class SiteHandlersTests: XCTestCase {
     }
 
     func testServer_docs() throws {
-        if let byteCount = try responseForRequest("/docs").http.body.count {
-            XCTAssertGreaterThan(byteCount, 0)
+        let response = try responseForRequest("/docs")
+        XCTAssertEqual(response.http.status, .ok)
+        if let data = response.http.body.data, let body = String(data: data, encoding: .utf8) {
+            XCTAssertTrue(body.contains("/api/"))
         } else {
             XCTFail()
         }

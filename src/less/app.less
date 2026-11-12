@@ -168,6 +168,109 @@ main {
 }
 /* --------- END of main --------- */
 
+/* --------- docs --------- */
+.docs {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 0 64px;
+
+  .docs-back {
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  // keep anchored headings clear of the fixed header
+  [id] {
+    scroll-margin-top: 88px;
+  }
+
+  h2 {
+    font-size: 28px;
+    line-height: 1.25;
+    margin: 0 0 12px;
+  }
+
+  h3 {
+    font-size: 22px;
+    line-height: 1.25;
+    margin: 40px 0 12px;
+    padding-top: 24px;
+    border-top: 1px solid @border;
+  }
+
+  h4 {
+    font-size: 16px;
+    margin: 24px 0 8px;
+  }
+
+  p,
+  table {
+    margin: 0 0 16px;
+  }
+
+  .docs-note {
+    color: @text-secondary;
+    border-left: 3px solid @blue;
+    padding-left: 12px;
+  }
+
+  code {
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 14px;
+    background: @semi-white;
+    padding: 1px 4px;
+  }
+
+  pre {
+    background: @semi-white;
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    overflow-x: auto;
+
+    code {
+      font-size: 13px;
+      line-height: 1.6;
+      padding: 0;
+      background: none;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    text-align: left;
+    vertical-align: top;
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid @border;
+  }
+
+  td:first-child {
+    white-space: nowrap;
+  }
+
+  // phones: stack each endpoint above its description
+  @media (max-width: 575px) {
+    thead {
+      display: none;
+    }
+
+    tr,
+    td {
+      display: block;
+    }
+
+    td:first-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  }
+}
+/* --------- END of docs --------- */
+
 /* --------- footer --------- */
 footer {
   height: 142px;

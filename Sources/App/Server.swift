@@ -55,6 +55,7 @@ public class Gitattributes {
 
         let siteHandlers = SiteHandlers(templateController: templateController, env: env)
         siteHandlers.createIndexPage(router: router)
+        siteHandlers.createDocsPage(router: router)
         siteHandlers.createDropdownTemplates(router: router)
         siteHandlers.addHealthEndpoint(router: router)
 

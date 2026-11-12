@@ -29,6 +29,12 @@ struct IndexPageContext: Encodable {
     var footerString: String?
 }
 
+struct DocsPageContext: Encodable {
+    var basePrefixString: String?
+    var canonicalUrlString: String?
+    var googleAnalyticsUIDString: String?
+}
+
 internal class SiteHandlers {
     private let count: String
     private let templates: [String: IgnoreTemplateModel]
@@ -72,6 +78,23 @@ internal class SiteHandlers {
             )
 
             return leaf.render("index", context)
+        }
+    }
+
+    /// Create command line documentation page
+    ///
+    /// - Parameter router: Vapor server side Swift Router
+    internal func createDocsPage(router: Router) {
+        router.get(UrlResolver.withBasePrefix("/docs")) { request -> Future<View> in
+            let leaf = try request.make(LeafRenderer.self)
+
+            let context = DocsPageContext(
+                basePrefixString: UrlResolver.withBasePrefix("/"),
+                canonicalUrlString: UrlResolver.getCanonicalUrl(),
+                googleAnalyticsUIDString: Environment.get("GOOGLE_ANALYTICS_UID")
+            )
+
+            return leaf.render("docs", context)
         }
     }
 

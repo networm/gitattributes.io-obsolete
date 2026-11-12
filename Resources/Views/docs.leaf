@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Command Line Docs - gitattributes.io</title>
+
+    <base href="#(basePrefixString)">
+
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description" content="Use gitattributes.io from the command line: shell functions for Git, Bash, Zsh, Fish, PowerShell and Command Prompt, plus the HTTP API.">
+
+    <link rel="canonical" href="#(canonicalUrlString)/docs" />
+
+    <link rel="stylesheet" type="text/css" href="assets/main.css">
+
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=#(googleAnalyticsUIDString)"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-left-column">
+                <h1>gitattributes.io</h1>
+            </div>
+            <div class="header-right-column">
+                <a href="https://github.com/networm/gitattributes.io" aria-label="Source code on GitHub" title="Source code on GitHub">
+                    <img src="img/github-logo.svg" alt="GitHub" width="24" height="24" />
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="content-wrapper">
+        <main>
+            <div class="container">
+                <article class="docs">
+                    <p class="docs-back"><a href="./">&larr; gitattributes.io</a></p>
+
+                    <h2>Command Line</h2>
+                    <p>
+                        To use gitattributes.io from your command line you need an active internet connection
+                        and a small function that calls the <a href="docs&#35;api">API</a>. Add one of the
+                        functions below to your environment; each one defines a <code>ga</code> command.
+                    </p>
+
+                    <h3 id="install">Install</h3>
+
+                    <h4 id="git">Git (any operating system)</h4>
+                    <p>Adds a <code>git attributes</code> command.</p>
+<pre><code>git config --global alias.attributes \
+'!ga() { curl -sL #(canonicalUrlString)/api/$@ ;}; ga'</code></pre>
+
+                    <h4 id="linux-bash">Linux: Bash</h4>
+<pre><code>echo "unalias ga 2&gt;/dev/null; function ga() { curl -sL #(canonicalUrlString)/api/\$@ ;}" &gt;&gt; \
+~/.bashrc &amp;&amp; source ~/.bashrc</code></pre>
+
+                    <h4 id="macos-bash">macOS: Bash</h4>
+<pre><code>echo "unalias ga 2&gt;/dev/null; function ga() { curl -sL #(canonicalUrlString)/api/\$@ ;}" &gt;&gt; \
+~/.bash_profile &amp;&amp; source ~/.bash_profile</code></pre>
+
+                    <h4 id="zsh">Linux and macOS: Zsh</h4>
+<pre><code>echo "unalias ga 2&gt;/dev/null; function ga() { curl -sLw \"\\\n\" #(canonicalUrlString)/api/\$@ ;}" &gt;&gt; \
+~/.zshrc &amp;&amp; source ~/.zshrc</code></pre>
+
+                    <p class="docs-note">
+                        The Git plugins of oh-my-zsh and bash-it define <code>ga</code> as an alias for
+                        <code>git add</code>, which would hide the function. The Bash and Zsh snippets remove
+                        that alias with <code>unalias ga</code>.
+                    </p>
+
+                    <h4 id="fish">Linux and macOS: Fish</h4>
+<pre><code>mkdir -p ~/.config/fish/functions &amp;&amp; \
+printf "function ga\n\tcurl -sL #(canonicalUrlString)/api/\$argv\nend\n" &gt; \
+~/.config/fish/functions/ga.fish</code></pre>
+
+                    <h4 id="powershell">Windows: PowerShell</h4>
+                    <p>
+                        Paste the function into your PowerShell profile (run <code>$profile</code> in PowerShell
+                        to get its path). Works in Windows PowerShell 5.1 and PowerShell 7. It writes
+                        <code>.gitattributes</code> in the current directory, replacing an existing one;
+                        <code>ga list</code> prints the list instead.
+                    </p>
+<pre><code>Function ga {
+  param(
+    [Parameter(Mandatory=$true)]
+    [string[]]$list
+  )
+  $params = ($list | ForEach-Object { [uri]::EscapeDataString($_) }) -join ","
+  $content = (Invoke-WebRequest -UseBasicParsing -Uri "#(canonicalUrlString)/api/$params").Content
+  if ($params -eq "list") {
+    $content
+  } else {
+    $content | Out-File -FilePath (Join-Path $pwd ".gitattributes") -Encoding ascii
+  }
+}</code></pre>
+
+                    <h4 id="cmd">Windows: Command Prompt</h4>
+                    <p>
+                        Save this line as <code>ga.cmd</code> in a directory that is on your <code>PATH</code>.
+                        It uses the <code>curl.exe</code> that ships with Windows 10 (1803) and later.
+                    </p>
+<pre><code>@curl.exe -sL #(canonicalUrlString)/api/%*</code></pre>
+
+                    <h3 id="usage">Usage</h3>
+                    <p>
+                        Pass one or more comma-separated template names. With the Git alias, use
+                        <code>git attributes</code> instead of <code>ga</code>.
+                    </p>
+
+                    <h4 id="preview">Preview</h4>
+                    <p>Show the output on the command line.</p>
+<pre><code>ga csharp,visualstudio</code></pre>
+
+                    <h4 id="project">Project</h4>
+                    <p>Append attributes for your languages and tools to the project's <code>.gitattributes</code>.</p>
+<pre><code>ga csharp,visualstudio &gt;&gt; .gitattributes</code></pre>
+
+                    <h4 id="global">Global</h4>
+                    <p>
+                        Append attributes to the global attributes file that Git reads for every repository
+                        (used when <code>core.attributesFile</code> is not set).
+                    </p>
+<pre><code>mkdir -p ~/.config/git &amp;&amp; ga common &gt;&gt; ~/.config/git/attributes</code></pre>
+
+                    <h4 id="list">List</h4>
+                    <p>Show all available template names.</p>
+<pre><code>ga list</code></pre>
+
+                    <h3 id="api">API</h3>
+                    <p>All endpoints are plain <code>GET</code> requests under <code>#(canonicalUrlString)/api/</code>.</p>
+                    <table>
+                        <thead>
+                            <tr><th>Endpoint</th><th>Response</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>/api/{templates}</code></td>
+                                <td>
+                                    The combined <code>.gitattributes</code> for a comma-separated list of templates,
+                                    e.g. <code>/api/csharp,visualstudio</code>. Unknown names return status 404 and an
+                                    <code>&#35;!! ERROR</code> line in place of that template.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><code>/api/f/{templates}</code></td>
+                                <td>The same content, sent as a file download named <code>.gitattributes</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/api/list</code></td>
+                                <td>All template names, five per line.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/api/list?format=lines</code></td>
+                                <td>All template names, one per line.</td>
+                            </tr>
+                            <tr>
+                                <td><code>/api/list?format=json</code></td>
+                                <td>
+                                    A JSON object keyed by template name; each entry has <code>key</code>,
+                                    <code>name</code>, <code>fileName</code> and <code>contents</code>.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </article>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer Scripts -->
+    <script async>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+
+        gtag('js', new Date());
+
+        gtag('config', "#(googleAnalyticsUIDString)", {
+            'content_group1': 'Git Attributes Docs',
+            'custom_map': { 'dimension10': 'client_id' }
+        });
+    </script>
+</body>
+</html>
