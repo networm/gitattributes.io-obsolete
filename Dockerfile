@@ -37,13 +37,20 @@ COPY . /gitattributes.io
 
 WORKDIR /gitattributes.io
 
+# Chromium is only needed by the e2e tests (puppeteer), not by the frontend build
+ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=1
+
+# Recent node images no longer bundle yarn
 RUN set -ex \
+    && (command -v yarn || npm install -g yarn@1) \
     && yarn install \
     && yarn build \
     && rm -rf node_modules
 
 # Build final image
-FROM debian:stable-slim AS dest
+# Same distro as swift-builder: the binary links the system OpenSSL 1.1 (via swift-nio-ssl),
+# which newer Debian/Ubuntu releases no longer ship
+FROM ubuntu:focal AS dest
 
 WORKDIR /app
 
@@ -59,7 +66,7 @@ COPY .git ./
 # Install some necessary dependencies
 RUN set -ex \
     && apt update \
-    && apt install git ca-certificates libcurl4 dumb-init --no-install-recommends -y \
+    && apt install git ca-certificates libcurl4 libssl1.1 dumb-init --no-install-recommends -y \
     && git submodule update --init --recursive \
     && rm -rf /app/Public /app/Resources \
     && apt autoremove -y \
