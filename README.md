@@ -8,7 +8,7 @@
 <p align="center">
     <a href="https://swift.org"><img src="https://img.shields.io/badge/Swift-5.6-orange.svg?style=flat-square"/></a>
     <img src="https://img.shields.io/badge/Platforms-Linux%20%7C%20macOS%20%7C%20Windows-blue.svg?style=flat-square"alt="Platforms">
-    <a href="https://github.com/gitattributes/gitattributes.io/blob/master/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square" alt="license"></a>
+    <a href="https://github.com/networm/gitattributes.io/blob/HEAD/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square" alt="license"></a>
 </p>
 
 ## About

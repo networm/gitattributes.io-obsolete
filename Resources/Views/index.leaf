@@ -48,7 +48,7 @@
                 <h1>gitattributes.io</h1>
             </div>
             <div class="header-right-column">
-                <a href="https://github.com/gitattributes/gitattributes.io" aria-label="#(sourceCodeDescriptionString)" title="#(sourceCodeDescriptionString)">
+                <a href="https://github.com/networm/gitattributes.io" aria-label="#(sourceCodeDescriptionString)" title="#(sourceCodeDescriptionString)">
                     <img src="img/github-logo.svg" alt="GitHub" width="24" height="24" />
                 </a>
             </div>
@@ -80,7 +80,7 @@
 
                     <div class="masthead-bottom">
                         <ul class="masthead-nav">
-                            <li><a href="https://github.com/gitattributes/gitattributes.io" aria-label="#(sourceCodeDescriptionString)" title="#(sourceCodeDescriptionString)">#(sourceCodeTitleString)</a></li>
+                            <li><a href="https://github.com/networm/gitattributes.io" aria-label="#(sourceCodeDescriptionString)" title="#(sourceCodeDescriptionString)">#(sourceCodeTitleString)</a></li>
                             <li><a href="https://github.com/gitattributes/gitattributes.io#command-line" aria-label="#(commandLineDescriptionString)" title="#(commandLineDescriptionString)">#(commandLineTitleString)</a></li>
                         </ul>
                     </div>
