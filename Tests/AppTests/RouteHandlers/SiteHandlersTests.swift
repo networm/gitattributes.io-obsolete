@@ -9,6 +9,11 @@
 import XCTest
 import Vapor
 import HTTP
+#if os(Linux)
+import Glibc
+#else
+import Darwin
+#endif
 
 @testable import App
 
@@ -17,6 +22,8 @@ class SiteHandlersTests: XCTestCase {
     static let allTests = [
         ("testServer_index", testServer_index),
         ("testServer_docs", testServer_docs),
+        ("testServer_tagManager_set", testServer_tagManager_set),
+        ("testServer_tagManager_unsetOrBlank", testServer_tagManager_unsetOrBlank),
         ("testServer_templatesJSON_noTerm", testServer_templatesJSON_noTerm),
         ("testServer_templatesJSON_term", testServer_templatesJSON_term),
         ("testServer_templatesJSON_term_capitalLetter", testServer_templatesJSON_term_capitalLetter),
@@ -38,6 +45,38 @@ class SiteHandlersTests: XCTestCase {
             XCTAssertTrue(body.contains("/api/"))
         } else {
             XCTFail()
+        }
+    }
+
+    func testServer_tagManager_set() throws {
+        setenv("GOOGLE_ANALYTICS_UID", "GTM-TEST123", 1)
+        defer { unsetenv("GOOGLE_ANALYTICS_UID") }
+        let application = try Gitattributes().app(.detect())
+
+        for url in ["/", "/docs"] {
+            let body = try bodyForRequest(url, in: application)
+            XCTAssertTrue(body.contains("<script async src=\"https://www.googletagmanager.com/gtm.js?id=GTM-TEST123\"></script>"), url)
+            XCTAssertTrue(body.contains("function gtag(){dataLayer.push(arguments);}"), url)
+        }
+    }
+
+    func testServer_tagManager_unsetOrBlank() throws {
+        defer { unsetenv("GOOGLE_ANALYTICS_UID") }
+        let application = try Gitattributes().app(.detect())
+
+        for value in [nil, "", "  "] as [String?] {
+            if let value = value {
+                setenv("GOOGLE_ANALYTICS_UID", value, 1)
+            } else {
+                unsetenv("GOOGLE_ANALYTICS_UID")
+            }
+            for url in ["/", "/docs"] {
+                let body = try bodyForRequest(url, in: application)
+                let label = "\(url) with GOOGLE_ANALYTICS_UID=\(String(describing: value))"
+                XCTAssertFalse(body.contains("googletagmanager.com"), label)
+                // main.js reports web vitals through window.gtag, so the stub stays defined
+                XCTAssertTrue(body.contains("function gtag(){dataLayer.push(arguments);}"), label)
+            }
         }
     }
 
@@ -83,5 +122,16 @@ class SiteHandlersTests: XCTestCase {
 
         let responder = try application.make(Responder.self)
         return try responder.respond(to: wrappedRequest).wait()
+    }
+
+    private func bodyForRequest(_ url: String, in application: Application) throws -> String {
+        let request = Request(http: HTTPRequest(method: .GET, url: URL(string: url)!), using: application)
+        let response = try application.make(Responder.self).respond(to: request).wait()
+        XCTAssertEqual(response.http.status, .ok, url)
+        guard let data = response.http.body.data, let body = String(data: data, encoding: .utf8) else {
+            XCTFail("no body for \(url)")
+            return ""
+        }
+        return body
     }
 }

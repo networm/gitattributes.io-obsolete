@@ -132,10 +132,10 @@ BASE_PREFIX: /foo/bar
 
 ### GOOGLE_ANALYTICS_UID
 
-User ID for Google Tag Manager snippet
+Google Tag Manager container ID. When set, every page loads the container, and Google Analytics is configured as a tag inside it. Leave it unset to load no tracking scripts.
 
 ```
-GOOGLE_ANALYTICS_UID: UA-XXXXXXXX-X
+GOOGLE_ANALYTICS_UID: GTM-XXXXXXXX
 ```
 
 ## E2E Tests

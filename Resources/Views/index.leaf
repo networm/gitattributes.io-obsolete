@@ -38,8 +38,15 @@
 
     <link rel="icon" href="favicon.ico" type="image/x-icon">
 
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=#(googleAnalyticsUIDString)"></script>
+    <!-- Google Tag Manager (Google Analytics is configured inside the container) -->
+    #if(googleAnalyticsUIDString) {
+    <script async src="https://www.googletagmanager.com/gtm.js?id=#(googleAnalyticsUIDString)"></script>
+    }
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
 </head>
 <body>
     <header>
@@ -91,17 +98,7 @@
 
     <!-- Footer Scripts -->
     <script async src="assets/main.js"></script>
-    <script async>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-
-        gtag('js', new Date());
-
-        gtag('config', "#(googleAnalyticsUIDString)", {
-            'content_group1': 'Git Attributes',
-            'custom_map': { 'dimension10': 'client_id' }
-        });
-
+    <script>
         setTimeout(function() {
             gtag('event', 'read', { 'event_category': '15_seconds' });
         }, 15000);

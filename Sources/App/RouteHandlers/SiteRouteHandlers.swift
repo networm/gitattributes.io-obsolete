@@ -6,6 +6,7 @@
 //
 //
 
+import Foundation
 import Vapor
 import Leaf
 import Lingo
@@ -49,6 +50,16 @@ internal class SiteHandlers {
         self.env = env
     }
 
+    /// Google Tag Manager container ID from GOOGLE_ANALYTICS_UID, read per request.
+    /// nil when unset or blank, so the pages do not load Tag Manager at all.
+    private var googleAnalyticsUID: String? {
+        guard let uid = Environment.get("GOOGLE_ANALYTICS_UID")?.trimmingCharacters(in: .whitespaces),
+            !uid.isEmpty else {
+            return nil
+        }
+        return uid
+    }
+
     /// Create Index Page
     ///
     /// - Parameter router: Vapor server side Swift Router
@@ -62,7 +73,7 @@ internal class SiteHandlers {
                 titleString: lingo.localize("title", locale: locale),
                 basePrefixString: UrlResolver.withBasePrefix("/"),
                 canonicalUrlString: UrlResolver.getCanonicalUrl(),
-                googleAnalyticsUIDString: Environment.get("GOOGLE_ANALYTICS_UID"),
+                googleAnalyticsUIDString: self.googleAnalyticsUID,
                 descriptionString: lingo.localize("description", locale: locale, interpolations: ["templateCount": self.count]),
                 searchPlaceholderString: lingo.localize("searchPlaceholder", locale: locale),
                 searchGoString: lingo.localize("searchGo", locale: locale),
@@ -91,7 +102,7 @@ internal class SiteHandlers {
             let context = DocsPageContext(
                 basePrefixString: UrlResolver.withBasePrefix("/"),
                 canonicalUrlString: UrlResolver.getCanonicalUrl(),
-                googleAnalyticsUIDString: Environment.get("GOOGLE_ANALYTICS_UID")
+                googleAnalyticsUIDString: self.googleAnalyticsUID
             )
 
             return leaf.render("docs", context)
